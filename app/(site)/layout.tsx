@@ -4,6 +4,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import type { SocialLinks } from "@/lib/social";
 import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
+import { GoogleTagManager } from "@/components/seo/GoogleTagManager";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const supabase = await createClient();
@@ -15,6 +16,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <>
+      <GoogleTagManager />
       <OrganizationSchema
         logoUrl={settings?.logo_url}
         phone={settings?.phone}
