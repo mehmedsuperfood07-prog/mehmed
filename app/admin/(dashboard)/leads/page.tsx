@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { LeadStatusSelect } from "./lead-status-select";
+import { LeadEmailStatus } from "./lead-email-status";
 import type { LeadStatus } from "./actions";
 
 const TYPE_LABELS: Record<string, string> = {
@@ -59,6 +60,7 @@ export default async function AdminLeadsPage() {
                 <th className="px-4 py-3">City</th>
                 <th className="px-4 py-3">Message</th>
                 <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">Email</th>
               </tr>
             </thead>
             <tbody>
@@ -94,6 +96,9 @@ export default async function AdminLeadsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <LeadStatusSelect id={lead.id} status={lead.status as LeadStatus} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <LeadEmailStatus id={lead.id} status={lead.email_status} error={lead.email_error} />
                   </td>
                 </tr>
               ))}

@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { leadInputSchema, type LeadInput } from "@/lib/validations/leads";
 import { sendLeadNotification } from "@/lib/email/lead-notification";
@@ -49,9 +50,11 @@ export async function submitLead(
     return { success: false, error: "Something went wrong. Please try again." };
   }
 
-  // Best-effort -- no-ops until RESEND_API_KEY is set, and never throws,
-  // so a lead is saved (and visible in /admin/leads) regardless of email.
-  await sendLeadNotification(lead);
+  // after(): SMTP retries can take tens of seconds, which the visitor
+  // shouldn't sit through. On Vercel this keeps the function alive (via
+  // waitUntil) until the send finishes and its outcome is written to the
+  // lead row, where /admin/leads surfaces any failure with a resend button.
+  after(() => sendLeadNotification(lead));
 
   return { success: true };
 }

@@ -70,6 +70,9 @@ export type Database = {
           created_at: string
           details: Json | null
           email: string | null
+          email_error: string | null
+          email_status: string | null
+          emailed_at: string | null
           id: string
           message: string | null
           name: string
@@ -85,6 +88,9 @@ export type Database = {
           created_at?: string
           details?: Json | null
           email?: string | null
+          email_error?: string | null
+          email_status?: string | null
+          emailed_at?: string | null
           id?: string
           message?: string | null
           name: string
@@ -100,6 +106,9 @@ export type Database = {
           created_at?: string
           details?: Json | null
           email?: string | null
+          email_error?: string | null
+          email_status?: string | null
+          emailed_at?: string | null
           id?: string
           message?: string | null
           name?: string
