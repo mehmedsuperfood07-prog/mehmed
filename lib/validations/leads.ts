@@ -22,12 +22,12 @@ export const quoteLeadSchema = z.object({
 
 export const rationPackLeadSchema = z.object({
   type: z.literal("ration_pack"),
-  business_name: z.string().min(1, "Organization name is required"),
+  business_name: z.string().min(1, "Organization, company or family name is required"),
   name: z.string().min(1, "Contact person is required"),
   phone: z.string().min(1, "Phone number is required"),
   email: z.string().email("Enter a valid email").optional().or(z.literal("")),
   city: z.string().min(1, "City is required"),
-  business_type: z.string().min(1, "Select an organization type"),
+  business_type: z.string().min(1, "Select who is ordering"),
   packs_per_month: z
     .string()
     .min(1, "Enter the number of packs")
@@ -62,6 +62,8 @@ export const RATION_ORG_TYPES = [
   "Welfare trust",
   "Foundation",
   "Community organization",
+  "Company (staff rations)",
+  "Family / individual",
   "Other",
 ];
 

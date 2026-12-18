@@ -57,13 +57,13 @@ export function RationPackFormFields() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <input {...register("business_name")} placeholder="Organization name" className={inputClass} />
+          <input {...register("business_name")} placeholder="Organization, company or family name" className={inputClass} />
           {error(errors.business_name?.message)}
         </div>
         <div>
           <select {...register("business_type")} className={inputClass} defaultValue="">
             <option value="" disabled>
-              Organization type
+              Who is ordering?
             </option>
             {RATION_ORG_TYPES.map((type) => (
               <option key={type} value={type}>

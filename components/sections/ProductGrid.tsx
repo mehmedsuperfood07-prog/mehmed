@@ -48,6 +48,7 @@ export async function ProductGrid({ content }: { content: ProductGridContent }) 
                       src={product.image_url}
                       alt={product.name}
                       fill
+                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw"
                       className="object-contain p-4"
                     />
                   ) : (
