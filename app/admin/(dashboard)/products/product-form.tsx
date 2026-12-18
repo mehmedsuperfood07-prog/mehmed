@@ -30,6 +30,9 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
     is_featured: product?.is_featured ?? false,
     status: (product?.status as ProductStatus) ?? "draft",
     sort_order: product?.sort_order ?? 0,
+    seo_title: product?.seo_title ?? "",
+    seo_description: product?.seo_description ?? "",
+    no_index: product?.no_index ?? false,
   });
   const [slugTouched, setSlugTouched] = useState(Boolean(product));
   const [error, setError] = useState<string | null>(null);
@@ -55,6 +58,9 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
       is_featured: form.is_featured,
       sort_order: form.sort_order,
       status: form.status,
+      seo_title: form.seo_title || null,
+      seo_description: form.seo_description || null,
+      no_index: form.no_index,
     };
 
     try {
@@ -179,6 +185,44 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
             onChange={(event) => setForm((f) => ({ ...f, is_featured: event.target.checked }))}
           />
           Featured (shown in &quot;featured only&quot; product grids, e.g. the homepage)
+        </label>
+      </div>
+
+      <div className="space-y-4 border-t border-black/5 pt-4">
+        <p className="text-sm font-medium text-ink">
+          SEO{" "}
+          <span className="font-normal text-ink/50">
+            — this product&apos;s own page{form.slug ? `, /products/${form.slug}` : ""}
+          </span>
+        </p>
+        <div>
+          <label className="block text-sm font-medium text-ink">SEO Title</label>
+          <input
+            value={form.seo_title}
+            onChange={(event) => setForm((f) => ({ ...f, seo_title: event.target.value }))}
+            placeholder={`${form.name || "Product name"} | Mehmed Super Foods`}
+            className={inputClass}
+          />
+          <p className="mt-1 text-xs text-ink/50">{form.seo_title.length}/60 characters</p>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-ink">SEO Description</label>
+          <textarea
+            value={form.seo_description}
+            onChange={(event) => setForm((f) => ({ ...f, seo_description: event.target.value }))}
+            rows={2}
+            placeholder="Leave blank to use the product description"
+            className={inputClass}
+          />
+          <p className="mt-1 text-xs text-ink/50">{form.seo_description.length}/160 characters</p>
+        </div>
+        <label className="flex items-center gap-2 text-sm text-ink">
+          <input
+            type="checkbox"
+            checked={form.no_index}
+            onChange={(event) => setForm((f) => ({ ...f, no_index: event.target.checked }))}
+          />
+          Hide this product page from search engines (no-index)
         </label>
       </div>
 

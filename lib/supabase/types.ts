@@ -229,6 +229,11 @@ export type Database = {
           image_url: string | null
           is_featured: boolean
           name: string
+          canonical_url: string | null
+          no_index: boolean
+          og_image_url: string | null
+          seo_description: string | null
+          seo_title: string | null
           pack_sizes: string[]
           short_description: string | null
           slug: string
@@ -244,6 +249,11 @@ export type Database = {
           image_url?: string | null
           is_featured?: boolean
           name: string
+          canonical_url?: string | null
+          no_index?: boolean
+          og_image_url?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
           pack_sizes?: string[]
           short_description?: string | null
           slug: string
@@ -259,6 +269,11 @@ export type Database = {
           image_url?: string | null
           is_featured?: boolean
           name?: string
+          canonical_url?: string | null
+          no_index?: boolean
+          og_image_url?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
           pack_sizes?: string[]
           short_description?: string | null
           slug?: string

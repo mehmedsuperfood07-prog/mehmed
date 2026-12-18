@@ -6,6 +6,7 @@ import { Reveal } from "./Reveal";
 import { renderHeading } from "./Accent";
 import { Button } from "./Button";
 import type { ProductGridContent } from "./types";
+import { productPath } from "@/lib/products";
 
 export async function ProductGrid({ content }: { content: ProductGridContent }) {
   const supabase = await createClient();
@@ -42,7 +43,7 @@ export async function ProductGrid({ content }: { content: ProductGridContent }) 
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {products?.map((product, index) => (
               <Reveal key={product.id} delay={index * 0.08}>
-                <div className="relative aspect-square overflow-hidden rounded-2xl bg-cream">
+                <Link href={productPath(product)} className="relative block aspect-square overflow-hidden rounded-2xl bg-cream">
                   {product.image_url ? (
                     <Image
                       src={product.image_url}
@@ -56,8 +57,12 @@ export async function ProductGrid({ content }: { content: ProductGridContent }) 
                       Photo coming soon
                     </div>
                   )}
-                </div>
-                <h3 className="mt-4 text-lg font-medium text-ink">{product.name}</h3>
+                </Link>
+                <h3 className="mt-4 text-lg font-medium text-ink">
+                  <Link href={productPath(product)} className="hover:text-primary">
+                    {product.name}
+                  </Link>
+                </h3>
                 {product.short_description && (
                   <p className="mt-1.5 text-sm text-ink-soft">{product.short_description}</p>
                 )}

@@ -6,13 +6,14 @@ import { renderHeading } from "./Accent";
 import Link from "next/link";
 import type { Database } from "@/lib/supabase/types";
 import type { ProductListContent } from "./types";
+import { productPath } from "@/lib/products";
 
 type Product = Database["public"]["Tables"]["products"]["Row"];
 
-function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="group flex w-full flex-col overflow-hidden rounded-3xl border border-primary/10 bg-lime/40 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10">
-      <div className="relative aspect-[4/5] bg-cream">
+      <Link href={productPath(product)} className="relative block aspect-[4/5] bg-cream">
         {product.image_url ? (
           <Image
             src={product.image_url}
@@ -24,10 +25,14 @@ function ProductCard({ product }: { product: Product }) {
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-primary/40">Photo coming soon</div>
         )}
-      </div>
+      </Link>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="text-lg font-medium text-lime-text">{product.name}</h4>
+          <h4 className="text-lg font-medium text-lime-text">
+            <Link href={productPath(product)} className="hover:text-primary">
+              {product.name}
+            </Link>
+          </h4>
           {product.pack_sizes[0] && (
             <span className="accent text-xl text-primary">{product.pack_sizes[0]}</span>
           )}

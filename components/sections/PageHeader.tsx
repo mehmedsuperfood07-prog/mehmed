@@ -10,7 +10,9 @@ const FALLBACK_IMAGE =
 // The template's actual inner-page hero (About/Menu/Contact) -- a split
 // photo+title / info-panel banner, not the homepage's Hero. See
 // components/sections/types.ts for why this is a separate section type.
-export function PageHeader({ content }: { content: PageHeaderContent }) {
+// compactTitle: product names run much longer than page titles like "About Us";
+// at the full .h1 size they wrap upward under the floating header.
+export function PageHeader({ content, compactTitle = false }: { content: PageHeaderContent; compactTitle?: boolean }) {
   const { title, heading, body, image_url } = content;
 
   return (
@@ -21,7 +23,7 @@ export function PageHeader({ content }: { content: PageHeaderContent }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           <Container className="relative flex h-full items-end pb-8">
             <Reveal>
-              <h1 className="h1 text-white">{title}</h1>
+              <h1 className={`${compactTitle ? "h2" : "h1"} text-white`}>{title}</h1>
             </Reveal>
           </Container>
         </div>

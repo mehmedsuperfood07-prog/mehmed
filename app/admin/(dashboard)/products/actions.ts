@@ -16,6 +16,9 @@ export type ProductInput = {
   is_featured: boolean;
   sort_order: number;
   status: ProductStatus;
+  seo_title: string | null;
+  seo_description: string | null;
+  no_index: boolean;
 };
 
 export async function createProduct(input: ProductInput) {
