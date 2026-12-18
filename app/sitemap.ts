@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/public";
 import { productPath } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 
@@ -26,3 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...pageEntries, ...productEntries];
 }
+
+// Cached and refreshed at most once a minute, so dashboard edits show up within ~60s.
+export const revalidate = 60;

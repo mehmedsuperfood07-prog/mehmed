@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/public";
 import type { Database } from "@/lib/supabase/types";
 import { SITE_NAME } from "@/lib/site";
 

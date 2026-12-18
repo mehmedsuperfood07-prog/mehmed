@@ -1,3 +1,4 @@
+import { createClient } from "@/lib/supabase/public";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -168,4 +169,12 @@ export default async function ProductPage({ params }: Params) {
       <PageSections sections={quoteForm} />
     </>
   );
+}
+
+// Cached and refreshed at most once a minute, so dashboard edits show up within ~60s.
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const { data } = await createClient().from("products").select("slug").eq("status", "published");
+  return (data ?? []).map(({ slug }) => ({ slug }));
 }

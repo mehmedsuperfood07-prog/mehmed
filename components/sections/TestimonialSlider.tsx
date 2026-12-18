@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/public";
 import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 import { renderHeading } from "./Accent";

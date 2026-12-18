@@ -15,3 +15,6 @@ export default async function HomePage() {
 
   return <PageSections sections={result.sections} />;
 }
+
+// Cached and refreshed at most once a minute, so dashboard edits show up within ~60s.
+export const revalidate = 60;

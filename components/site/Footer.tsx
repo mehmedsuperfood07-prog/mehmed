@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/public";
 import { SOCIAL_PLATFORMS, type SocialLinks } from "@/lib/social";
 import { SITE_NAME } from "@/lib/site";
 import { SocialIcon } from "./SocialIcon";

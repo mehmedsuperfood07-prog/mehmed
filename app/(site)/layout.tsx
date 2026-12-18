@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/public";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import type { SocialLinks } from "@/lib/social";
