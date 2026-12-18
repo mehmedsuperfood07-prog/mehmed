@@ -104,13 +104,17 @@ export async function Footer() {
         </div>
 
         {settings?.logo_url ? (
-          <Image
-            src={settings.logo_url}
-            alt="Mehmed Super Foods"
-            width={243}
-            height={154}
-            className="mx-auto mt-12 h-32 w-auto object-contain sm:h-40"
-          />
+          // White card: the logo's own green ribbon is the same green as
+          // the footer and vanished into it on a transparent background.
+          <div className="mx-auto mt-12 w-fit rounded-[2rem] bg-white px-8 py-5 shadow-[0_2px_20px_rgba(0,0,0,0.12)] sm:px-10 sm:py-6">
+            <Image
+              src={settings.logo_url}
+              alt="Mehmed Super Foods"
+              width={243}
+              height={154}
+              className="h-28 w-auto object-contain sm:h-36"
+            />
+          </div>
         ) : (
           <p className="mt-12 text-5xl font-normal tracking-tight sm:text-7xl">
             Mehmed<span className="text-lime">SuperFoods</span>
