@@ -21,6 +21,7 @@ const MORE_NAV_ITEMS = [
   { href: "/quality", label: "Quality" },
   { href: "/contact", label: "Contact" },
   { href: "/faq", label: "FAQ" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const MOBILE_NAV_ITEMS = [...PRIMARY_NAV_ITEMS, ...MORE_NAV_ITEMS];

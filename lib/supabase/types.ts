@@ -17,6 +17,9 @@ export type Database = {
       blog_posts: {
         Row: {
           author: string | null
+          canonical_url: string | null
+          no_index: boolean
+          og_image_url: string | null
           content: Json | null
           cover_image_url: string | null
           created_at: string
@@ -32,6 +35,9 @@ export type Database = {
         }
         Insert: {
           author?: string | null
+          canonical_url?: string | null
+          no_index?: boolean
+          og_image_url?: string | null
           content?: Json | null
           cover_image_url?: string | null
           created_at?: string
@@ -47,6 +53,9 @@ export type Database = {
         }
         Update: {
           author?: string | null
+          canonical_url?: string | null
+          no_index?: boolean
+          og_image_url?: string | null
           content?: Json | null
           cover_image_url?: string | null
           created_at?: string

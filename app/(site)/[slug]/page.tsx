@@ -27,6 +27,6 @@ export const revalidate = 60;
 // Pre-renders every published page at build time; pages added later are
 // rendered on first visit and cached the same way (dynamicParams default).
 export async function generateStaticParams() {
-  const { data } = await createClient().from("pages").select("slug").eq("status", "published").neq("slug", "home");
+  const { data } = await createClient().from("pages").select("slug").eq("status", "published").not("slug", "in", "(home,blog)");
   return (data ?? []).map(({ slug }) => ({ slug }));
 }

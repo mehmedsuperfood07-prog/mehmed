@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@/lib/supabase/public";
 import { productPath } from "@/lib/products";
+import { postPath } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createClient();
-  const [{ data: pages }, { data: products }] = await Promise.all([
+  const [{ data: pages }, { data: products }, { data: posts }] = await Promise.all([
     supabase.from("pages").select("slug, updated_at").eq("status", "published").eq("no_index", false),
     supabase.from("products").select("slug, updated_at").eq("status", "published").eq("no_index", false),
+    supabase.from("blog_posts").select("slug, updated_at").eq("status", "published").eq("no_index", false),
   ]);
 
   const pageEntries: MetadataRoute.Sitemap = (pages ?? []).map((page) => ({
@@ -24,8 +26,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...pageEntries, ...productEntries];
+  const postEntries: MetadataRoute.Sitemap = (posts ?? []).map((post) => ({
+    url: `${SITE_URL}${postPath(post)}`,
+    lastModified: post.updated_at,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...pageEntries, ...productEntries, ...postEntries];
 }
 
-// Cached and refreshed at most once a minute, so dashboard edits show up within ~60s.
-export const revalidate = 60;
+// Built on every request: one small query, and with ISR (revalidate) Vercel
+// kept serving a stale copy, so pages added from the dashboard went missing.
+export const dynamic = "force-dynamic";
