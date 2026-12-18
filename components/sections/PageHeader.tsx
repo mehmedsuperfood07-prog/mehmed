@@ -20,10 +20,10 @@ export function PageHeader({ content, compactTitle = false }: { content: PageHea
       <div className="grid grid-cols-1 md:grid-cols-2">
         <div className="relative h-[320px] pt-24 sm:h-[400px] sm:pt-32">
           <Image src={image_url || FALLBACK_IMAGE} alt="" fill priority className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/10" />
           <Container className="relative flex h-full items-end pb-8">
             <Reveal>
-              <h1 className={`${compactTitle ? "h2" : "h1"} text-white`}>{title}</h1>
+              <h1 className={`${compactTitle ? "h2" : "h1"} text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.45)]`}>{title}</h1>
             </Reveal>
           </Container>
         </div>
