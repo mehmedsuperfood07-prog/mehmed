@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: Params) {
       />
       <article className="py-16 sm:py-24">
         <Container>
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-5xl">
           <nav aria-label="Breadcrumb" className="mb-10 text-sm text-ink-soft">
             <Link href="/" className="hover:text-primary">Home</Link>
             <span className="mx-2">/</span>
@@ -69,7 +69,7 @@ export default async function BlogPostPage({ params }: Params) {
           </nav>
           {post.cover_image_url && (
             <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-3xl bg-cream">
-              <Image src={post.cover_image_url} alt={post.title} fill priority sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+              <Image src={post.cover_image_url} alt={post.title} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
             </div>
           )}
           <div className="post-body" dangerouslySetInnerHTML={{ __html: postHtml(post) }} />
